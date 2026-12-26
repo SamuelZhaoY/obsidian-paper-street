@@ -1,4 +1,12 @@
-# Paper Street
+<h1 align="center">
+  <img src="docs/banner.webp" width="880" alt="Paper Street. Four colour schemes for Obsidian: Paper, Night, Street, Neon.">
+</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Obsidian-1.16%2B-a9c3f2?labelColor=25254b" alt="Needs Obsidian 1.16 or newer">
+  <img src="https://img.shields.io/badge/schemes-4-f4606c?labelColor=25254b" alt="Four colour schemes">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a9c3f2?labelColor=25254b" alt="MIT license"></a>
+</p>
 
 A theme for [Obsidian](https://obsidian.md) with four colour schemes, taken from [samuelzhaoy.github.io](https://samuelzhaoy.github.io).
 
@@ -76,6 +84,16 @@ Every colour is a variable named `--ps-…`, set once per scheme at the top of `
 | `.theme-light.ps-light-street` | Street |
 | `.theme-dark.ps-dark-neon` | Neon |
 
+## Rebuilding the pictures
+
+The banner and the mascot card are HTML in `docs/design/`. After changing them, run `docs/design/render.sh` (needs Google Chrome and `cwebp`).
+
 ## License
 
 [MIT](LICENSE)
+
+<p align="center">
+  <img src="docs/mascot.webp" width="230" alt="The theme's mascot: a shark girl with blue hair and a fishbone hairpin, in a navy hoodie with shark teeth along the hood, holding a lollipop">
+</p>
+
+<p align="center"><sub>The mascot. The teeth on the banner are from her hood, the fishbone from her hair.</sub></p>
