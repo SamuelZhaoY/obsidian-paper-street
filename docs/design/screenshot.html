@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The directory screenshot: one window, a quarter in each scheme. Render with render.sh; the output is ../../screenshot.png -->
+<style>
+	html, body { margin: 0; }
+	.frame { position: relative; width: 800px; height: 450px; overflow: hidden; }
+	/* The upright seam leans 12 degrees, like the theme's markers */
+	.frame img { position: absolute; inset: 0; width: 800px; height: 450px; }
+	.paper  { clip-path: polygon(0 0, 448px 0, 400px 225px, 0 225px); }
+	.night  { clip-path: polygon(448px 0, 800px 0, 800px 225px, 400px 225px); }
+	.street { clip-path: polygon(0 225px, 400px 225px, 352px 450px, 0 450px); }
+	.neon   { clip-path: polygon(400px 225px, 800px 225px, 800px 450px, 352px 450px); }
+	.seams { position: absolute; inset: 0; }
+	/* Each scheme's name sits in the outer corner of its quarter, on a spot the window leaves empty */
+	.chip {
+		position: absolute;
+		padding: 3px 12px;
+		border-radius: 4px;
+		font: 700 16px/1.3 'Avenir Next', 'Helvetica Neue', sans-serif;
+		letter-spacing: 0.03em;
+		transform: skewX(-12deg);
+		clip-path: none;
+	}
+	.chip.paper  { left: 11px;  top: 7px;     background: #263959; color: #ffffff; }
+	.chip.night  { right: 84px; top: 7px;     background: #a8b6d6; color: #15181e; }
+	.chip.street { left: 62px;  bottom: 56px; background: #c8f031; color: #14151a; }
+	.chip.neon   { right: 18px; bottom: 44px; color: #c8f031; box-shadow: inset 0 0 0 1.5px #c8f031, 0 0 14px rgba(200, 240, 49, 0.5); }
+</style>
+<div class="frame">
+	<img class="paper" src="shot-paper.webp" alt="">
+	<img class="night" src="shot-night.webp" alt="">
+	<img class="street" src="shot-street.webp" alt="">
+	<img class="neon" src="shot-neon.webp" alt="">
+	<svg class="seams" viewBox="0 0 800 450" fill="none" stroke="#8d94a0" stroke-width="2">
+		<path d="M0 225 H800 M448 0 L352 450"/>
+	</svg>
+	<span class="chip paper">Paper</span>
+	<span class="chip night">Night</span>
+	<span class="chip street">Street</span>
+	<span class="chip neon">Neon</span>
+</div>
