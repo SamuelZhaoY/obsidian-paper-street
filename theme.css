@@ -589,14 +589,29 @@ button.mod-cta {
 }
 
 /* In the editor a block is one strip per line: each casts the shadow's right edge,
-   the first starts it 5px down and the last adds the bottom edge */
+   and the last adds the bottom edge. A shadow must not reach under the next line,
+   or it shows through as a hairline where the two lines meet. */
 :is(.theme-light.ps-light-street, .theme-dark.ps-dark-neon) .cm-s-obsidian div.HyperMD-codeblock-bg {
 	box-shadow: 5px 0 0 var(--ps-pop);
 }
 
+/* The first line starts the edge 5px down. It is drawn as a strip of its own, not
+   as a clipped shadow: clipping the line would also cut off the language label,
+   which hangs below it. */
 :is(.theme-light.ps-light-street, .theme-dark.ps-dark-neon) .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
-	box-shadow: 5px 5px 0 var(--ps-pop);
-	clip-path: inset(-1px -6px 0 -1px);
+	box-shadow: none;
+}
+
+:is(.theme-light.ps-light-street, .theme-dark.ps-dark-neon) .cm-s-obsidian div.HyperMD-codeblock-begin-bg::after {
+	content: '';
+	position: absolute;
+	top: 5px;
+	bottom: 0;
+	inset-inline-end: calc(-5px - var(--code-border-width));
+	width: 5px;
+	border-start-end-radius: min(5px, var(--code-radius));
+	background-color: var(--ps-pop);
+	pointer-events: none;
 }
 
 :is(.theme-light.ps-light-street, .theme-dark.ps-dark-neon) .cm-s-obsidian div.HyperMD-codeblock-end-bg {
