@@ -96,4 +96,4 @@ The banner and the mascot card are HTML in `docs/design/`. After changing them, 
   <img src="docs/mascot.webp" width="230" alt="The theme's mascot: a shark girl with blue hair and a fishbone hairpin, in a navy hoodie with shark teeth along the hood, holding a lollipop">
 </p>
 
-<p align="center"><sub>The mascot. The teeth on the banner are from her hood, the fishbone from her hair.</sub></p>
+<p align="center"><sub>The mascot 🍭 </sub></p>
